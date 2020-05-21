@@ -24,7 +24,7 @@ var2="FID IID centre sex"
 sed -i "1s/.*/$var2/" ${traits}/fixed.txt 
 ```
 
-Including **NEWCOVAR** in makeCovar.sh
+Including **NEWCOVAR** in `makeCovar.sh`
 
 ```
 #!/bin/bash
@@ -50,7 +50,7 @@ var2="FID IID centre sex"
 sed -i "1s/.*/$var2/" ${traits}/fixed.txt 
 ```
 
-Similarly for addition of a continuous covariate we will also need to alter makePgsCovars.sh. note that discrete covariates do not need to update `makeCovar.sh` as the same discrete input file is used as in the original GWAS.
+Similarly for addition of a continuous covariate we will also need to alter `makePgsCovars.sh`. note that discrete covariates do not need to update `makeCovar.sh` as the same discrete input file is used as in the original GWAS.
 
 ```
 source "${PWD}/config.txt"
