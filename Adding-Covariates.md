@@ -34,9 +34,9 @@ source "${PWD}/config.txt"
 # hash age file using ID as key and covar as val. print evectors with age covar appended. 
 awk 'NR==FNR{a[$1]=$2;next}{print $0,a[$1] ? a[$1] : "NA"}' $age ${GT}/pca.eigenvec > ${traits}/qcovars2.txt
 awk 'NR==FNR{a[$1]=$2;next}{print $0,a[$1] ? a[$1] : "NA"}' $batch ${traits}/qcovars2.txt > ${traits}/qcovars3.tx
-**awk 'NR==FNR{a[$1]=$2;next}{print $0,a[$1] ? a[$1] : "NA"}' $NEWCOVAR ${traits}/qcovars3.txt > ${traits}/qcovars.txt**
+awk 'NR==FNR{a[$1]=$2;next}{print $0,a[$1] ? a[$1] : "NA"}' $NEWCOVAR ${traits}/qcovars3.txt > ${traits}/qcovars.txt
 
-var="FID IID PC1 PC2 PC3 PC4 PC5 PC6 PC7 PC8 PC9 PC10 age batch **NEWCOVAR**"
+var="FID IID PC1 PC2 PC3 PC4 PC5 PC6 PC7 PC8 PC9 PC10 age batch NEWCOVAR"
 sed -i "1s/.*/$var/" ${traits}/qcovars.txt
 
 
@@ -45,7 +45,7 @@ awk 'NR==FNR{a[$1]=$2;next}{print $0,a[$1] ? a[$1] : "NA"}' $centre <(awk '{prin
 awk 'NR==FNR{a[$1]=$2;next}{print $0,a[$1]}' $sex ${traits}/fixed2.txt > ${traits}/fixed.txt
 rm ${traits}/fixed2.txt
 rm ${traits}/qcovars2.txt
-**rm ${traits}/qcovars3.txt**
+rm ${traits}/qcovars3.txt
 var2="FID IID centre sex"
 sed -i "1s/.*/$var2/" ${traits}/fixed.txt 
 ```
@@ -75,13 +75,13 @@ source "${PWD}/config.txt"
 for i in {1..22}; do
 	awk 'NR==FNR{a[$1]=$2;next}{print $0,a[$1]}' $age ${GT}/pca.eigenvec > ${traits}/qcovars2_${i}.txt
 	awk 'NR==FNR{a[$1]=$2;next}{print $0,a[$1] ? a[$1] : "NA"}' $batch ${traits}/qcovars2_${i}.txt > ${traits}/qcovars3_${i}.txt
-        awk 'NR==FNR{a[$1]=$2;next}{print $0,a[$1] ? a[$1] : "NA"}' **$NEWCOVAR** ${traits}/qcovars3_${i}.txt > ${traits}/qcovars4_${i}.txt
+        awk 'NR==FNR{a[$1]=$2;next}{print $0,a[$1] ? a[$1] : "NA"}' $NEWCOVAR ${traits}/qcovars3_${i}.txt > ${traits}/qcovars4_${i}.txt
 	#awk 'NR==FNR{a[$1]=$5;next}{print $0,a[$1] ? a[$1] : "NA"}' ${PGS}/${i}.sscore ${traits}/qcovars4_${i}.txt > ${traits}/qcovars_${i}   #SBayesfixed effect. If you run sbayesr uncomment this line and comment the next one. 
 	awk 'NR==FNR{a[$1]=$3;next}{print $0,a[$1] ? a[$1] : "NA"}' ${PGS}/PGS.${i}.all.score ${traits}/qcovars4_${i}.txt > ${traits}/qcovars_${i}  # This line include PRSice LOCO-PGS
-	var="FID IID PC1 PC2 PC3 PC4 PC5 PC6 PC7 PC8 PC9 PC10 age batch **NECOVAR** PGS"
+	var="FID IID PC1 PC2 PC3 PC4 PC5 PC6 PC7 PC8 PC9 PC10 age batch NECOVAR PGS"
 	sed -i "1s/.*/$var/" ${traits}/qcovars_${i}
 	rm ${traits}/qcovars2_${i}.txt
 	rm ${traits}/qcovars3_${i}.txt
-        rm ${traits}/qcovars4****_${i}.txt
+        rm ${traits}/qcovars4_${i}.txt
 done
 ```
