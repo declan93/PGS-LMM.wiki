@@ -1,5 +1,5 @@
 # Adding new covariates
-If we wish to add a new covariate to our analysis we will need to alter our covariate generating scripts. What lines we need to change depend on the type of covariate we are adding e.g, discrete or continuous (note discrete variables with large factors should be treated as continuous covariates). `makeCovar.sh` and `makePgsCovars.sh` rely on awk to match the sample ids between to files (1,2) and append column 2 of file 1 onto file 2 creating file3. This process can be repeated for extra covariates. If we define an extra continuous covariate **NEWCOVAR** in the config.txt we would need to alter `makeCovar.sh` and `makePgsCovar.sh` as in the examples below
+If we wish to add a new covariate to our analysis we will need to alter our covariate generating scripts. What lines we need to change depend on the type of covariate we are adding e.g, discrete or continuous (note discrete variables with large factors should be treated as continuous covariates). `makeCovar.sh` and `makePgsCovars.sh` rely on awk to match the sample ids between to files (1,2) and append column 2 of file 1 onto file 2 creating file3. This process can be repeated for extra covariates. If we define an extra continuous covariate **NEWCOVAR** in the config.txt file we need to alter `makeCovar.sh` and `makePgsCovar.sh` as in the examples below
 
 Original `makeCovar.sh`
 
