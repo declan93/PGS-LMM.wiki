@@ -1,8 +1,9 @@
 ### LDpred2 
 We can replace the P+T step with LDpred2 https://privefl.github.io/bigsnpr/articles/LDpred2.html
+ https://choishingwan.github.io/PRS-Tutorial/ldpred/ provides another example of how to run LDpred2
 
-As we are generating a number of association results from the same SNP set and in the ease of computational restraints we will create LOCO objects. 
 
+As we are generating a number of association results from the same SNP set and in the ease of computational restraints we will create LOCO genotype objects, create LOCO LD correlations by first calculating per chromosome LD.
 
 ```
 #generate LOCO Genotype objects 
