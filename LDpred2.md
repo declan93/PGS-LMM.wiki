@@ -229,6 +229,7 @@ keep <- abs(sc - median(sc)) < 3 * mad(sc)
 final_beta_auto <- rowMeans(beta_auto[, keep])
 final_pred_auto <- rowMeans(pred_auto[, keep])
 PRS <- cbind(obj.bigSNP$fam$family.ID,final_pred_auto)
+colnames(PRS) <- c("ID","PGS")
 
 beta_out <- cbind(info_snp, final_beta_auto)
 write.table(beta_out, paste("Pred/",args[1],"_pred_auto_LOCO_",args[3],".out",sep=""), quote=F, row.names=F)
