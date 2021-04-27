@@ -142,7 +142,7 @@ for (chr in 1:22) {
     ## indices in 'sumstats'
     corr0 <- readRDS(paste0("data/corr/corr_", chr, ".rds"))
     print(str(corr0))
-    if (chr == 1) {
+    if (chr == x) {
         # Declan removed '_NUM_UID_'
       ld <- Matrix::colSums(corr0^2)
       corr <- as_SFBM(corr0, tmp)
